@@ -1,16 +1,60 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <title>Uploader</title>
-    </head>
-    <body>
+<head>
+    <title>Uploader</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 2rem;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1, h3 {
+            color: #333;
+        }
+        form {
+            margin-top: 1.5rem;
+        }
+        .file-input-group {
+            margin-bottom: 1rem;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .info {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
         <h1>Welcome to Uploader</h1>
         <h3>Document Uploader</h3>
-        <form action="" method="post" enctype="multipart/form-data">
-            <label for="pdfFile">Choose PDF File</label>
-            <input type="file" id="pdfFile" name="pdfFile" accept=".pdf" required>
-            <div>Accepted file format : PDF</div>
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <div class="file-input-group">
+                <label for="pdfFile">Choose PDF File</label><br>
+                <input type="file" id="pdfFile" name="pdfFile" accept=".pdf" required>
+            </div>
+            <div class="info">Accepted file format : PDF</div>
             <button type="submit">Upload</button>
         </form>
-    </body>
+    </div>
+</body>
 </html>
