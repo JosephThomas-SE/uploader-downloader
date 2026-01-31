@@ -1,16 +1,70 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <title>Downloader</title>
-    </head>
-    <body>
+<head>
+    <title>Downloader</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 2rem;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1, h3 {
+            color: #333;
+        }
+        .file-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 1.5rem;
+        }
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .file-item:last-child {
+            border-bottom: none;
+        }
+        .download-btn {
+            padding: 5px 15px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        .download-btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
         <h1>Welcome to Downloader</h1>
         <h3>Document Downloader</h3>
-        <form action="" method="Get" enctype="multipart/form-data">
-            <label for="pdfFile">Choose PDF File</label>
-            <input type="file" id="pdfFile" name="pdfFile" accept=".pdf" required>
-            <div>Accepted file format : PDF</div>
-            <button type="submit">Download</button>
-        </form>
-    </body>
+        <ul class="file-list">
+            <li class="file-item">
+                <span>document1.pdf</span>
+                <a href="#" class="download-btn">Download</a>
+            </li>
+            <li class="file-item">
+                <span>report_2023.pdf</span>
+                <a href="#" class="download-btn">Download</a>
+            </li>
+            <li class="file-item">
+                <span>guide.pdf</span>
+                <a href="#" class="download-btn">Download</a>
+            </li>
+        </ul>
+    </div>
+</body>
 </html>
