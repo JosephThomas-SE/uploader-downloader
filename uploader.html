@@ -8,6 +8,32 @@
             padding: 2rem;
             background-color: #f8f9fa;
         }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .user-info {
+            font-weight: bold;
+            color: #333;
+        }
+        .logout-btn {
+            padding: 8px 16px;
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .logout-btn:hover {
+            background-color: #c82333;
+        }
         .container {
             max-width: 500px;
             margin: auto;
@@ -25,7 +51,7 @@
         .file-input-group {
             margin-bottom: 1rem;
         }
-        button {
+        button[type="submit"] {
             padding: 10px 20px;
             background-color: #28a745;
             color: white;
@@ -33,7 +59,7 @@
             border-radius: 4px;
             cursor: pointer;
         }
-        button:hover {
+        button[type="submit"]:hover {
             background-color: #218838;
         }
         .info {
@@ -41,9 +67,39 @@
             color: #666;
             margin-top: 0.5rem;
         }
+        .files-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+        }
+        .file-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 1rem;
+        }
+        .file-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        .success {
+            color: #28a745;
+            padding: 10px;
+            background: #f1f5f1;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
     </style>
 </head>
 <body>
+    <div class="header">
+        <div class="user-info">👤 Logged in as: <span id="username">User</span></div>
+        <form action="/logout" method="post" style="margin: 0;">
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    </div>
+
     <div class="container">
         <h1>Welcome to Uploader</h1>
         <h3>Document Uploader</h3>
@@ -55,6 +111,39 @@
             <div class="info">Accepted file format : PDF</div>
             <button type="submit">Upload</button>
         </form>
+
+        <div class="files-section">
+            <h3>Uploaded Files</h3>
+            <ul class="file-list" id="fileList">
+                <li class="file-item">Loading files...</li>
+            </ul>
+        </div>
     </div>
+
+    <script>
+        // Extract username from URL or session
+        document.getElementById('username').textContent = 'uploader';
+
+        // Load uploaded files
+        function loadFiles() {
+            fetch('/api/files')
+                .then(res => res.json())
+                .then(files => {
+                    const fileList = document.getElementById('fileList');
+                    if (files.length === 0) {
+                        fileList.innerHTML = '<li class="file-item">No files uploaded yet</li>';
+                        return;
+                    }
+                    fileList.innerHTML = files.map(f =>
+                        `<li class="file-item">📄 ${f.name} (${(f.size / 1024).toFixed(2)} KB)</li>`
+                    ).join('');
+                })
+                .catch(e => console.error('Error loading files:', e));
+        }
+
+        loadFiles();
+        // Refresh file list every 5 seconds
+        setInterval(loadFiles, 5000);
+    </script>
 </body>
 </html>
